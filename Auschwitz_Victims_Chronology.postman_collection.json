@@ -1,0 +1,115 @@
+{
+ "info": {
+  "name": "Auschwitz Victims - Chronology of Transports (unofficial JSON API)",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+  "description": "The JSON API behind victims.auschwitz.org (Auschwitz-Birkenau State Museum, 'Information about victims - Chronology of Transports to KL Auschwitz'). Undocumented and unofficial: found in the site's Nuxt front end, December 2026. No key. Simple GET; the site calls it with a double slash after the host.\n\nFields are Polish: nazwisko surname, imie given name, plec sex (m/k), zawod_pl/_en occupation, numer_auschwitz camp number, data_ur date of birth (DD-MM-YYYY), miejsce_ur place of birth, miejsce_zam residence, wyznanie religion, id_transport transport id, los_data fate events (data, opis_en, los_slownik: A arrived at camp, Z murdered, X note). Sources noted in los_data.uwagi (e.g. Sterbebücher = camp death books).\n\nMost people deported to Auschwitz and killed on arrival were never registered, so they are not here (use Yad Vashem and Arolsen). The search is slow (10-30 s). Be polite: one request at a time."
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "https://chronologia-django.lm.r.appspot.com"
+  },
+  {
+   "key": "pattern",
+   "value": "Hausmann"
+  }
+ ],
+ "item": [
+  {
+   "name": "Search people by name pattern",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}//people/search/?pattern={{pattern}}",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "",
+      "people",
+      "search",
+      ""
+     ],
+     "query": [
+      {
+       "key": "pattern",
+       "value": "{{pattern}}"
+      }
+     ]
+    },
+    "description": "Substring match on surname (Einig also returns Kopeinig, Weinig...). Returns an array of person objects with los_data. Tested 2 Dec 2026: Hausman 17, Hausmann 16, Einig 7 (none exact), Genadinik 0."
+   }
+  },
+  {
+   "name": "People (default list)",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}//people/",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "",
+      "people",
+      ""
+     ]
+    },
+    "description": "Called by the victims page on load (sample cards). Seen in the site's network calls 2 Dec 2026."
+   }
+  },
+  {
+   "name": "Website - victims search page",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": {
+     "raw": "https://victims.auschwitz.org/en/victims",
+     "protocol": "https",
+     "host": [
+      "victims",
+      "auschwitz",
+      "org"
+     ],
+     "path": [
+      "en",
+      "victims"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Website - person page",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": {
+     "raw": "https://victims.auschwitz.org/victims/91894",
+     "protocol": "https",
+     "host": [
+      "victims",
+      "auschwitz",
+      "org"
+     ],
+     "path": [
+      "victims",
+      "91894"
+     ]
+    },
+    "description": "Use the id from the search results (example: Isaak Hausmann b. 1905 Drohobycz, no. 68472)."
+   }
+  }
+ ]
+}
